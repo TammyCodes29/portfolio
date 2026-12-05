@@ -1,0 +1,12 @@
+@import "tailwindcss";
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { background: #070b14; color: #f1f5f9; font-family: "Inter Variable", sans-serif; overflow-wrap: anywhere; }
+.font-display { font-family: "Space Grotesk Variable", sans-serif; }
+:focus-visible { outline: 2px solid #5eead4; outline-offset: 3px; }
+.aurora { background: radial-gradient(50rem 28rem at 15% 0%, rgb(45 212 191 / .18), transparent 70%), radial-gradient(45rem 30rem at 90% 10%, rgb(99 102 241 / .2), transparent 70%); }
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity .3s; background: radial-gradient(28rem circle at var(--x) var(--y), rgb(94 234 212 / .12), transparent 60%); }
+.spotlight:hover::before { opacity: 1; }
+.rise { animation: rise .7s ease-out both; }
+@keyframes rise { from { transform: translateY(14px); opacity: .01; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rise { animation: none; } }
