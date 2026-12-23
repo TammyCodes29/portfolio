@@ -1,9 +1,9 @@
 // Edit this file to change what the site says. Leave a link or image as "" to hide it.
 export const profile = {
   name: "Love Jinadu-Paul",
-  role: "Frontend Developer",
-  headline: "I turn ideas into web apps that feel alive.",
-  intro: "From instant messaging to AI-assisted invoicing, I build responsive, production-ready products with React, Next.js and TypeScript, and carry them through to the backend and deployment.",
+  role: "Full-stack Software Engineer",
+  headline: "I build thoughtful products, end to end.",
+  intro: "I bring ideas to life with React, Next.js, TypeScript, and Node.js—building responsive interfaces, practical APIs, and the product details that make software a pleasure to use.",
   email: "lovejp41@gmail.com",
   github: "https://github.com/TammyCodes29",
   linkedin: "https://linkedin.com/in/tammy29",
@@ -18,7 +18,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Imessage",
+    title: "iMessage",
     status: "Real-time chat",
     summary: "A full-stack chat app with instant messaging, live online presence, image and video sharing, and a deeply customisable interface.",
     stack: ["React", "Tailwind CSS", "HeroUI", "Node.js", "Express", "MongoDB", "Socket.io", "Clerk", "ImageKit", "Render"],

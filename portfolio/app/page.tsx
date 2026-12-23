@@ -1,62 +1,151 @@
 import ProjectCard from "@/components/ProjectCard";
 import { profile, projects, skills } from "@/data/content";
 
-const btn = "inline-flex min-h-11 items-center rounded-full px-6 text-sm font-medium";
-const h2 = "font-display mb-8 text-3xl font-semibold";
-const wrap = "mx-auto max-w-5xl px-4 sm:px-6";
+const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+const sectionLabel = "eyebrow";
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:bg-teal-300 focus:p-3 focus:text-slate-950">Skip to content</a>
-      <header className="sticky top-0 z-10 border-b border-white/10 bg-[#070b14]/80 backdrop-blur">
-        <nav aria-label="Main" className={`${wrap} flex flex-wrap items-center justify-between gap-x-4`}>
-          <a href="#main" className="font-display py-3 font-semibold">{profile.name}</a>
-          <div className="flex gap-5 text-sm text-slate-300">
-            {["Projects", "Skills", "Contact"].map((s) => <a key={s} href={`#${s.toLowerCase()}`} className="py-3 hover:text-white">{s}</a>)}
+      <a href="#main" className="skip-link">Skip to content</a>
+      <header className="site-header">
+        <nav aria-label="Main navigation" className={`${container} nav-inner`}>
+          <a href="#main" className="brand" aria-label={`${profile.name}, home`}>
+            <span className="brand-mark" aria-hidden="true">LJ</span>
+            <span>{profile.name}</span>
+          </a>
+          <div className="nav-links">
+            <a href="#work">Work</a>
+            <a href="#about">Approach</a>
+            <a href="#skills">Toolkit</a>
+            <a href="#contact" className="nav-contact">Get in touch <span aria-hidden="true">↗</span></a>
           </div>
         </nav>
       </header>
+
       <main id="main">
-        <section className="aurora">
-          <div className={`${wrap} rise py-20 sm:py-32`}>
-            <p className="text-teal-300">{profile.name} · {profile.role}</p>
-            <h1 className="font-display mt-4 max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">{profile.headline}</h1>
-            <p className="mt-6 max-w-2xl text-lg text-slate-300">{profile.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" className={`${btn} bg-teal-300 text-slate-950 hover:bg-teal-200`}>View projects</a>
-              <a href={profile.github} target="_blank" rel="noreferrer" className={`${btn} border border-white/20 hover:bg-white/10`}>GitHub ↗</a>
-              {profile.resume && <a href={profile.resume} className={`${btn} border border-white/20 hover:bg-white/10`}>Résumé</a>}
+        <section className={`${container} hero-wrap`}>
+          <div className="hero-panel">
+            <div className="hero-copy">
+              <p className="availability"><span aria-hidden="true" /> Open to remote opportunities</p>
+              <p className="hero-role">{profile.role} <span aria-hidden="true">/</span> React · TypeScript · Node.js</p>
+              <h1>{profile.headline}</h1>
+              <p className="hero-intro">{profile.intro}</p>
+              <div className="hero-actions">
+                <a className="button button-light" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+                <a className="button button-outline" href={`mailto:${profile.email}`}>Let&apos;s talk <span aria-hidden="true">↗</span></a>
+              </div>
+              <nav className="hero-socials" aria-label="Professional profiles">
+                <a href={profile.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                {profile.resume && <a href={profile.resume}>Résumé <span aria-hidden="true">↓</span></a>}
+              </nav>
             </div>
+
+            <aside className="hero-aside" aria-label="Engineering focus">
+              <div className="aside-topline">
+                <span>ENGINEERING FOCUS</span>
+                <span aria-hidden="true">01 — 03</span>
+              </div>
+              <p className="aside-heading">From interface<br />to infrastructure.</p>
+              <div className="focus-list">
+                <div><span className="focus-index">01</span><span>Product-minded frontend</span><span aria-hidden="true">↗</span></div>
+                <div><span className="focus-index">02</span><span>Reliable APIs &amp; data</span><span aria-hidden="true">↗</span></div>
+                <div><span className="focus-index">03</span><span>Real-time experiences</span><span aria-hidden="true">↗</span></div>
+              </div>
+              <p className="aside-footnote">Thoughtful details. Practical engineering. Useful software.</p>
+            </aside>
+          </div>
+          <div className="hero-caption">
+            <span>Product-minded engineering · Remote opportunities</span>
+            <a href="#work">Scroll to explore <span aria-hidden="true">↓</span></a>
           </div>
         </section>
-        <section id="projects" className={`${wrap} py-16`}>
-          <h2 className={h2}>Selected projects</h2>
-          <div className="space-y-6">{projects.map((p) => <ProjectCard key={p.title} p={p} />)}</div>
+
+        <section id="work" className={`${container} section work-section`}>
+          <div className="section-heading">
+            <div>
+              <p className={sectionLabel}>A selection of things I&apos;ve built</p>
+              <h2>Selected work<span className="heading-period">.</span></h2>
+            </div>
+            <p className="section-intro">Real products, real constraints, and the engineering decisions behind them.</p>
+          </div>
+          <div className="project-list">
+            {projects.map((project, index) => <ProjectCard key={project.title} p={project} index={index} />)}
+          </div>
         </section>
-        <section id="skills" className={`${wrap} py-16`}>
-          <h2 className={h2}>Skills</h2>
-          <div className="grid gap-4 md:grid-cols-3">
-            {skills.map((s) => (
-              <div key={s.group} className="rounded-2xl border border-white/10 p-6">
-                <h3 className="font-display font-semibold text-teal-300">{s.group}</h3>
-                <ul className="mt-3 space-y-1 text-slate-300">{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
+
+        <section id="about" className={`${container} section approach-section`}>
+          <div className="section-heading">
+            <div>
+              <p className={sectionLabel}>How I think about building</p>
+              <h2>Good engineering is felt<span className="heading-period">.</span></h2>
+            </div>
+            <p className="section-intro">The best implementation is more than code that works. It makes the whole product clearer, safer, and easier to keep improving.</p>
+          </div>
+          <div className="principle-grid">
+            <article className="principle-card">
+              <span className="principle-number">01 / PRODUCT</span>
+              <h3>Start with the user&apos;s job.</h3>
+              <p>Understand the friction first, then shape a focused experience around what people actually need to do.</p>
+            </article>
+            <article className="principle-card">
+              <span className="principle-number">02 / SYSTEMS</span>
+              <h3>Think across boundaries.</h3>
+              <p>Connect accessible interfaces to well-defined APIs, authentication, and data models that make sense together.</p>
+            </article>
+            <article className="principle-card">
+              <span className="principle-number">03 / CRAFT</span>
+              <h3>Make the details dependable.</h3>
+              <p>Account for responsive layouts, real-time updates, form validation, and the less obvious states in between.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" className={`${container} section toolkit-section`}>
+          <div className="section-heading">
+            <div>
+              <p className={sectionLabel}>Tools I use to get the job done</p>
+              <h2>My toolkit<span className="heading-period">.</span></h2>
+            </div>
+            <p className="section-intro">A practical stack for shipping polished web products end to end.</p>
+          </div>
+          <div className="toolkit-grid">
+            {skills.map((group, index) => (
+              <article className="toolkit-card" key={group.group}>
+                <div className="toolkit-card-top">
+                  <span className="toolkit-index">0{index + 1}</span>
+                  <span className="toolkit-arrow" aria-hidden="true">↗</span>
+                </div>
+                <h3>{group.group}</h3>
+                <ul className="tool-tags">
+                  {group.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </article>
             ))}
           </div>
         </section>
-        <section id="contact" className={`${wrap} py-20`}>
-          <div className="aurora rounded-3xl border border-white/10 p-6 sm:p-12">
-            <h2 className="font-display text-3xl font-semibold">Let&apos;s work together</h2>
-            <p className="mt-3 text-slate-300">I&apos;m open to remote JavaScript and full-stack developer roles.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={`mailto:${profile.email}`} className={`${btn} bg-teal-300 text-slate-950`}>Email me</a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className={`${btn} border border-white/20`}>LinkedIn ↗</a>
+
+        <section id="contact" className={`${container} contact-wrap`}>
+          <div className="contact-panel">
+            <div>
+              <p className="eyebrow">Have a good one in mind?</p>
+              <h2>Let&apos;s build something<br />people love to use<span className="heading-period">.</span></h2>
+              <p>I&apos;m open to remote software engineering opportunities and thoughtful collaborations.</p>
+            </div>
+            <div className="contact-actions">
+              <a className="button button-light" href={`mailto:${profile.email}`}>Email me <span aria-hidden="true">↗</span></a>
+              <a className="contact-link" href={profile.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </section>
       </main>
-      <footer className={`${wrap} border-t border-white/10 py-8 text-sm text-slate-400`}>© 2026 {profile.name}</footer>
+
+      <footer className={`${container} site-footer`}>
+        <a href="#main" className="footer-brand">{profile.name}<span className="heading-period">.</span></a>
+        <p>Designed and built with care · © {new Date().getFullYear()} {profile.name}</p>
+        <a href="#main">Back to top ↑</a>
+      </footer>
     </>
   );
 }

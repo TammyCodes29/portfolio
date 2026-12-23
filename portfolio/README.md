@@ -2,9 +2,14 @@
 
     npm install
     npm run dev     # http://localhost:3000
-    npm run build   # static site in /out
+    npm run build   # exports the static site to /out
+
+## Updating the portfolio
+- Edit the profile, project details, links, and skills in `data/content.ts`
+- Replace project screenshots in `public/` and update their paths in `data/content.ts`
+- Replace `public/Love-Jinadu-Paul-CV.pdf` when the résumé changes
 
 ## Before you share it
 - [ ] Add guest logins (`demoNote`) if sign-up is required
-- [ ] Check all three live demos
+- [ ] Verify the live demos, repository links, and résumé
 - [ ] Deploy and run Lighthouse on mobile
