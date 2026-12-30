@@ -37,6 +37,7 @@ export default function ProjectCard({ p, index }: { p: Project; index: number })
             width={1400}
             height={710}
             sizes="(max-width: 800px) 100vw, 55vw"
+            className={`project-image-${p.imageFit ?? "cover"}`}
             unoptimized
           />
         </a>
