@@ -15,3 +15,5 @@
 - [ ] Verify the live demos, repository links, and résumé
 - [ ] Confirm the Signalist demo has public test access before sharing it with employers
 - [ ] Deploy and run Lighthouse on mobile
+- [ ] Verify `https://lovejp1.cv` in Google Search Console and submit `/sitemap.xml`
+- [ ] Request indexing of the homepage after the custom domain is live

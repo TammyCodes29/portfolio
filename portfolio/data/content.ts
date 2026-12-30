@@ -2,8 +2,9 @@
 export const profile = {
   name: "Love Jinadu-Paul",
   role: "Full-stack Software Engineer",
+  siteUrl: "https://lovejp1.cv",
   headline: "I build thoughtful products, end to end.",
-  intro: "I bring ideas to life with React, Next.js, TypeScript, and Node.js—building responsive interfaces, practical APIs, and the product details that make software a pleasure to use.",
+  intro: "I'm Love Jinadu-Paul, a full-stack software engineer building responsive interfaces, practical APIs, and product details with React, Next.js, TypeScript, and Node.js.",
   email: "lovejp41@gmail.com",
   github: "https://github.com/TammyCodes29",
   linkedin: "https://linkedin.com/in/tammy29",
