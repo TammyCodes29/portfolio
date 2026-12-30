@@ -2,8 +2,9 @@
 export const profile = {
   name: "Love Jinadu-Paul",
   role: "Full-stack Software Engineer",
+  siteUrl: "https://lovejp1.cv",
   headline: "I build thoughtful products, end to end.",
-  intro: "I bring ideas to life with React, Next.js, TypeScript, and Node.js—building responsive interfaces, practical APIs, and the product details that make software a pleasure to use.",
+  intro: "I'm Love Jinadu-Paul, a full-stack software engineer building responsive interfaces, practical APIs, and product details with React, Next.js, TypeScript, and Node.js.",
   email: "lovejp41@gmail.com",
   github: "https://github.com/TammyCodes29",
   linkedin: "https://linkedin.com/in/tammy29",
@@ -13,23 +14,24 @@ export const profile = {
 export type Project = {
   title: string; status: string; summary: string; stack: string[];
   problem: string; highlights: string[];
-  demo: string; code: string; demoNote: string; image: string;
+  demo: string; code: string; demoNote: string; image: string; imageFit?: "cover" | "contain";
 };
 
 export const projects: Project[] = [
   {
-    title: "iMessage",
-    status: "Real-time chat",
-    summary: "A full-stack chat app with instant messaging, live online presence, image and video sharing, and a deeply customisable interface.",
-    stack: ["React", "Tailwind CSS", "HeroUI", "Node.js", "Express", "MongoDB", "Socket.io", "Clerk", "ImageKit", "Render"],
-    problem: "Conversations should arrive instantly and securely, without anyone refreshing the page.",
+    title: "Signalist",
+    status: "Stock research platform",
+    summary: "A stock-market workspace for searching companies, following a personal watchlist, and reviewing price data, charts, and market news.",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "MongoDB", "Mongoose", "Better Auth", "Finnhub", "TradingView", "Inngest", "Nodemailer"],
+    problem: "Investors often need one place to follow a company, review market context, and keep an eye on price or volume thresholds.",
     highlights: [
-      "Two-way messaging and presence tracking over Socket.io",
-      "Clerk authentication protecting both routes and Express API endpoints",
-      "Webhooks and scheduled cron jobs on the backend",
-      "Light and dark mode, 11 chat themes, 13 wallpapers and optional keyboard sounds",
+      "Finnhub-powered company search, quotes, fundamentals, company news, and an earnings calendar",
+      "Interactive TradingView charts, company profiles, financials, market overview, and stock heatmap",
+      "Personal watchlists with saved notes and dedicated company detail pages",
+      "Scheduled price and volume alert workflows with email notifications",
     ],
-    demo: "https://imessage-ikdl.onrender.com/", code: "https://github.com/TammyCodes29/imessage", demoNote: "", image: "/imessage.webp",
+    demo: "https://stock-app-jl.vercel.app/", code: "https://github.com/TammyCodes29/stock_app",
+    demoNote: "Sign-in is required to explore the dashboard.", image: "/signalist-dashboard.png", imageFit: "contain",
   },
   {
     title: "Invoiq",
@@ -46,23 +48,23 @@ export const projects: Project[] = [
     demo: "https://invoiq-jl.vercel.app/", code: "https://github.com/TammyCodes29/Invoiq", demoNote: "", image: "/invoiq.webp",
   },
   {
-    title: "Anniversary Guestbook",
-    status: "Live celebration app",
-    summary: "A wedding anniversary site where guests leave messages and photos that appear instantly on every device.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Firebase"],
-    problem: "Guests need one easy place to share wishes and photos and see everyone else's as they arrive.",
+    title: "iMessage",
+    status: "Real-time chat",
+    summary: "A full-stack chat app with instant messaging, live online presence, image and video sharing, and a deeply customisable interface.",
+    stack: ["React", "Tailwind CSS", "HeroUI", "Node.js", "Express", "MongoDB", "Socket.io", "Clerk", "ImageKit", "Render"],
+    problem: "Conversations should arrive instantly and securely, without anyone refreshing the page.",
     highlights: [
-      "Live message updates with Firestore",
-      "Multi-format image uploads with Firebase Storage",
-      "Custom lightbox built from reusable, typed components",
-      "Responsive forms with validation and error handling",
+      "Two-way messaging and presence tracking over Socket.io",
+      "Clerk authentication protecting both routes and Express API endpoints",
+      "Webhooks and scheduled cron jobs on the backend",
+      "Light and dark mode, 11 chat themes, 13 wallpapers and optional keyboard sounds",
     ],
-    demo: "https://pg-po-anniversary-jl.vercel.app/", code: "https://github.com/TammyCodes29/web-app", demoNote: "", image: "/guestbook.webp",
+    demo: "https://imessage-ikdl.onrender.com/", code: "https://github.com/TammyCodes29/imessage", demoNote: "", image: "/imessage.webp",
   },
 ];
 
 export const skills = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "shadcn/ui", "HeroUI", "Zustand"] },
   { group: "Backend and data", items: ["Node.js", "Express.js", "REST APIs", "Socket.io", "PostgreSQL", "Prisma", "MongoDB", "Firebase"] },
-  { group: "Tools", items: ["Git", "GitHub", "Vite", "Clerk", "ImageKit", "Playwright", "Render", "VS Code"] },
+  { group: "Tools and integrations", items: ["Git", "GitHub", "Playwright", "Better Auth", "Finnhub", "TradingView", "Inngest", "Nodemailer", "Render", "VS Code"] },
 ];
